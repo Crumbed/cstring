@@ -4,25 +4,19 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const mod = b.createModule(.{
+    const mod = b.addModule("cstring", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
     });
 
-    const exe = b.addExecutable(.{
-        .name = "cstring",
+    const tests = b.addTest(.{
         .root_module = mod,
     });
 
-    b.installArtifact(exe);
-
-    const run_step = b.step("run", "Run the app");
-    const run_cmd = b.addRunArtifact(exe);
-    run_cmd.step.dependOn(b.getInstallStep());
-
-    run_step.dependOn(&run_cmd.step);
-
+    const test_step = b.step("test", "Run tests");
     const check_step = b.step("check", "run checks");
-    check_step.dependOn(&exe.step);
+    const test_cmd = b.addRunArtifact(tests);
+    test_step.dependOn(&test_cmd.step);
+    check_step.dependOn(&test_cmd.step);
 }
