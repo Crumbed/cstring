@@ -1,0 +1,11 @@
+.{
+    .name = .cstring,
+    .version = "0.0.1",
+    .minimum_zig_version = "0.15.2",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+    .fingerprint = 0x84e9a0cd331fc87,
+}
